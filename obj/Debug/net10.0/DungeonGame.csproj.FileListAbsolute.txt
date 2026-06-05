@@ -1,0 +1,15 @@
+C:\ХНУРЕ\ОПР\Курсовая\DungeonGame\obj\Debug\net10.0\DungeonGame.GeneratedMSBuildEditorConfig.editorconfig
+C:\ХНУРЕ\ОПР\Курсовая\DungeonGame\obj\Debug\net10.0\DungeonGame.AssemblyInfoInputs.cache
+C:\ХНУРЕ\ОПР\Курсовая\DungeonGame\obj\Debug\net10.0\DungeonGame.AssemblyInfo.cs
+C:\ХНУРЕ\ОПР\Курсовая\DungeonGame\obj\Debug\net10.0\DungeonGame.csproj.CoreCompileInputs.cache
+C:\ХНУРЕ\ОПР\Курсовая\DungeonGame\bin\Debug\net10.0\DungeonGame.exe
+C:\ХНУРЕ\ОПР\Курсовая\DungeonGame\bin\Debug\net10.0\DungeonGame.deps.json
+C:\ХНУРЕ\ОПР\Курсовая\DungeonGame\bin\Debug\net10.0\DungeonGame.runtimeconfig.json
+C:\ХНУРЕ\ОПР\Курсовая\DungeonGame\bin\Debug\net10.0\DungeonGame.dll
+C:\ХНУРЕ\ОПР\Курсовая\DungeonGame\bin\Debug\net10.0\DungeonGame.pdb
+C:\ХНУРЕ\ОПР\Курсовая\DungeonGame\obj\Debug\net10.0\DungeonGame.dll
+C:\ХНУРЕ\ОПР\Курсовая\DungeonGame\obj\Debug\net10.0\refint\DungeonGame.dll
+C:\ХНУРЕ\ОПР\Курсовая\DungeonGame\obj\Debug\net10.0\DungeonGame.pdb
+C:\ХНУРЕ\ОПР\Курсовая\DungeonGame\obj\Debug\net10.0\DungeonGame.genruntimeconfig.cache
+C:\ХНУРЕ\ОПР\Курсовая\DungeonGame\obj\Debug\net10.0\ref\DungeonGame.dll
+C:\ХНУРЕ\ОПР\Курсовая\DungeonGame\obj\Debug\net10.0\DungeonGame.sourcelink.json

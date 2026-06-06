@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading;
 using System.Linq;
+using System.Windows.Forms;
 
 enum Difficulty
 {
@@ -511,52 +512,21 @@ class Game : IDamageable
 
 class Program
 {
-    
     static void ShowScore(int value)
     {
         Console.Title = "Score: " + value;
     }
 
+    [STAThread]
     static void Main()
     {
-        Console.Title = "Dungeon Game";
+        Application.EnableVisualStyles();
+        Application.SetCompatibleTextRenderingDefault(false);
 
-        Console.Clear();
-
-        Console.ForegroundColor = ConsoleColor.Cyan;
-
-        Console.WriteLine("===== DUNGEON GAME =====");
-        Console.WriteLine();
-        Console.WriteLine("1 - Easy");
-        Console.WriteLine("2 - Medium");
-        Console.WriteLine("3 - Hard");
-
-        Console.ResetColor();
-
-        char key = Console.ReadKey(true).KeyChar;
-
-        Difficulty d;
-
-        switch (key)
-        {
-            case '1':
-                d = Difficulty.Easy;
-                break;
-
-            case '2':
-                d = Difficulty.Medium;
-                break;
-
-            default:
-                d = Difficulty.Hard;
-                break;
-        }
-
-        Game game = new Game(d);
-
-        
-        game.OnScoreChanged += ShowScore;
-
-        game.Run();
+        Application.Run(new MenuForm());
     }
 }
+
+
+
+    

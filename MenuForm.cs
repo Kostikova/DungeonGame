@@ -1,56 +1,72 @@
 using System;
+using System.Drawing;
 using System.Windows.Forms;
 
 public class MenuForm : Form
 {
-    Button startButton;
+    Button startEasyButton;
+    Button startMediumButton;
+    Button startHardButton;
     Button exitButton;
 
     public MenuForm()
     {
-        Text = "Dungeon Game";
+        Text        = "Dungeon Game";
+        Width       = 320;
+        Height      = 280;
+        FormBorderStyle = FormBorderStyle.FixedSingle;
+        MaximizeBox = false;
+        StartPosition = FormStartPosition.CenterScreen;
+        BackColor   = Color.FromArgb(30, 30, 30);
 
-        Width = 400;
-        Height = 250;
+        Label title = new Label
+        {
+            Text      = "DUNGEON GAME",
+            ForeColor = Color.Gold,
+            Font      = new Font("Consolas", 16, FontStyle.Bold),
+            AutoSize  = true,
+            Top       = 24,
+            Left      = 60
+        };
 
-        Label title = new Label();
-        title.Text = "DUNGEON GAME";
-        title.AutoSize = true;
-        title.Top = 30;
-        title.Left = 120;
+        startEasyButton   = MakeButton("Easy",   80,  Color.LimeGreen);
+        startMediumButton = MakeButton("Medium", 124, Color.Orange);
+        startHardButton   = MakeButton("Hard",   168, Color.Tomato);
+        exitButton        = MakeButton("Exit",   212, Color.Gray);
 
-        startButton = new Button();
-        startButton.Text = "Start Game";
-        startButton.Width = 120;
-        startButton.Top = 80;
-        startButton.Left = 120;
-
-        exitButton = new Button();
-        exitButton.Text = "Exit";
-        exitButton.Width = 120;
-        exitButton.Top = 130;
-        exitButton.Left = 120;
-
-        startButton.Click += StartGame;
-        exitButton.Click += ExitGame;
+        startEasyButton.Click   += (s, e) => StartGame(Difficulty.Easy);
+        startMediumButton.Click += (s, e) => StartGame(Difficulty.Medium);
+        startHardButton.Click   += (s, e) => StartGame(Difficulty.Hard);
+        exitButton.Click        += (s, e) => Close();
 
         Controls.Add(title);
-        Controls.Add(startButton);
+        Controls.Add(startEasyButton);
+        Controls.Add(startMediumButton);
+        Controls.Add(startHardButton);
         Controls.Add(exitButton);
     }
 
-    private void StartGame(object sender, EventArgs e)
+    Button MakeButton(string text, int top, Color color)
     {
-        Hide();
-
-        Game game = new Game(Difficulty.Easy);
-        game.Run();
-
-        Show();
+        return new Button
+        {
+            Text      = text,
+            Width     = 160,
+            Height    = 34,
+            Top       = top,
+            Left      = 68,
+            BackColor = color,
+            ForeColor = Color.White,
+            FlatStyle = FlatStyle.Flat,
+            Font      = new Font("Consolas", 10, FontStyle.Bold)
+        };
     }
 
-    private void ExitGame(object sender, EventArgs e)
+    void StartGame(Difficulty difficulty)
     {
-        Close();
+        Hide();
+        var gameForm = new GameForm(difficulty);
+        gameForm.ShowDialog();
+        Show();
     }
 }
